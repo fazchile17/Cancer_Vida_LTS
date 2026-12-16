@@ -31,6 +31,7 @@ La sesión, los datos, la búsqueda y las rutas deterministas siguen disponibles
 | La página no se abre sola | Abre manualmente la URL que sale en consola. Si no responde, revisa `backend/data/logs/`. |
 | Hay chat pero no generación | Confirma que no se usó `-SinModelo`, que Ollama responde localmente y que el modelo está presente. Revisa `/api/health` después de una consulta que requiera inferencia. |
 | No se puede iniciar el EXE | El EXE no está firmado. Usa el BAT si la política local lo permite. No es necesario desactivar protecciones. |
+| Windows tiene una variable LIB con rutas antiguas (por ejemplo, PortAudio) | Usa el instalador y lanzador de esta versión. El auxiliar C# se compila sin leer LIB y el valor original se restaura al terminar. No necesitas editar las variables de Windows ni crear la carpeta antigua. |
 
 ## Configuración y ejecución manual
 

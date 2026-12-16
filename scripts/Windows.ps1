@@ -35,8 +35,22 @@ function Read-LocalSetting([string]$name, [string]$fallback) {
     return $fallback
 }
 
+function Invoke-CvManagedCompiler([scriptblock]$action) {
+    # The helper is managed code and does not use native library search paths.
+    # An obsolete LIB entry can make the .NET Framework compiler abort.
+    $previousLib = [Environment]::GetEnvironmentVariable('LIB', 'Process')
+    try {
+        [Environment]::SetEnvironmentVariable('LIB', $null, 'Process')
+        & $action
+    } finally {
+        [Environment]::SetEnvironmentVariable('LIB', $previousLib, 'Process')
+    }
+}
+
 function New-ProcessJob {
-    if (-not ('CvProcessJob' -as [type])) { Add-Type -Path (Join-Path $PSScriptRoot 'ProcessJob.cs') }
+    if (-not ('CvProcessJob' -as [type])) {
+        Invoke-CvManagedCompiler { Add-Type -Path (Join-Path $PSScriptRoot 'ProcessJob.cs') -ErrorAction Stop }
+    }
     return (New-Object CvProcessJob)
 }
 
