@@ -1,0 +1,25 @@
+{
+  "frozen": false,
+  "note": "Conjunto de desarrollo. No sustituye a casos_congelados.json ni se usa para declarar exactitud clínica.",
+  "cases": [
+    {
+      "id": "escucha-miedo",
+      "query": "siento miedo",
+      "domain": "emocional",
+      "expectIds": ["demo-escucha"]
+    },
+    {
+      "id": "bono-vigente",
+      "query": "monto del bono de demostración",
+      "domain": "legal",
+      "expectIds": ["demo-cartilla-alfa"],
+      "forbiddenIds": ["demo-cartilla-vencida"]
+    },
+    {
+      "id": "sin-respuesta",
+      "query": "cómo cambio de fonasa a una isapre",
+      "domain": "legal",
+      "expectIds": []
+    }
+  ]
+}

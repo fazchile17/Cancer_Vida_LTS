@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+
+  html,
+  body,
+  #root {
+    @apply min-h-screen;
+  }
+
+  body {
+    @apply m-0 p-0 font-sans antialiased text-ink-900;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(45, 212, 191, 0.18), transparent 34%),
+      radial-gradient(circle at 88% 8%, rgba(15, 118, 110, 0.12), transparent 28%),
+      linear-gradient(160deg, #f7f5f2 0%, #eef6f3 48%, #e8f0ec 100%);
+  }
+
+  button,
+  input,
+  textarea {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .cv-shell {
+    @apply min-h-screen;
+  }
+
+  .cv-login {
+    @apply min-h-screen grid place-items-center p-6;
+  }
+
+  .cv-login-panel {
+    @apply w-full max-w-md animate-rise rounded-[1.5rem] border border-white/70 bg-white/85 p-8 shadow-soft backdrop-blur;
+  }
+
+  .cv-brand {
+    @apply font-display text-4xl font-semibold tracking-tight text-primary-800;
+  }
+
+  .cv-workspace {
+    @apply mx-auto flex min-h-screen max-w-7xl flex-col px-3 py-3 md:px-5 md:py-4;
+  }
+
+  .cv-topbar {
+    @apply mb-3 flex items-center justify-between gap-3 rounded-2xl border border-white/70 bg-white/80 px-4 py-3 shadow-soft backdrop-blur;
+  }
+
+  .cv-stage {
+    @apply grid min-h-0 flex-1 gap-3 md:grid-cols-[15rem_minmax(0,1fr)];
+  }
+
+  .cv-sidebar {
+    @apply hidden min-h-0 flex-col rounded-2xl border border-white/70 bg-white/80 p-3 shadow-soft backdrop-blur md:flex;
+  }
+
+  .cv-chat {
+    @apply flex min-h-[70vh] flex-col overflow-hidden rounded-2xl border border-white/70 bg-white/90 shadow-soft backdrop-blur md:min-h-0;
+  }
+
+  .cv-messages {
+    @apply flex-1 space-y-1 overflow-y-auto px-2 py-4;
+  }
+
+  .cv-composer {
+    @apply border-t border-ink-100 bg-white/90;
+  }
+
+  .cv-search {
+    @apply border-t border-ink-100 px-4 py-3;
+  }
+
+  .message-bubble {
+    @apply max-w-[85%] break-words rounded-2xl px-4 py-3 transition;
+  }
+
+  .message-user {
+    @apply ml-auto rounded-br-md bg-primary-700 text-white;
+  }
+
+  .message-bot {
+    @apply mr-auto rounded-bl-md bg-ink-50 text-ink-900;
+  }
+
+  .input-box {
+    @apply flex items-end gap-2 p-4;
+  }
+
+  .loading-dots {
+    @apply flex gap-1 px-4 py-2;
+  }
+
+  .loading-dot {
+    @apply h-2 w-2 animate-bounce rounded-full bg-primary-500;
+  }
+
+  .cv-btn {
+    @apply rounded-xl px-3 py-2 text-sm font-medium transition;
+  }
+
+  .cv-btn-primary {
+    @apply bg-primary-700 text-white hover:bg-primary-800;
+  }
+
+  .cv-btn-ghost {
+    @apply bg-ink-50 text-ink-700 hover:bg-ink-100;
+  }
+
+  .cv-field {
+    @apply mt-1 w-full rounded-xl border border-ink-100 bg-white px-3 py-2 outline-none ring-primary-500 focus:ring-2;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}

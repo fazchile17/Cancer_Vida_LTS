@@ -1,0 +1,40 @@
+{
+  "name": "cancervida",
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "description": "Chatbot emocional de apoyo para pacientes con cáncer",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start:local": "node backend/src/index.js",
+    "provision:check": "node backend/src/provision.js",
+    "index:local": "node backend/src/index-embeddings.js",
+    "eval:retrieval": "node backend/src/eval-retrieval.js",
+    "test": "node --test --test-force-exit backend/test/local.test.js backend/test/continuacion.test.js backend/test/semantic.test.js backend/test/mas-mcp.test.js backend/test/ollama-qwen.test.js",
+    "lint": "eslint --ext .js,.jsx frontend vite.config.js backend/src backend/test --max-warnings 0",
+    "mcp:stdio": "node backend/src/mcp/stdio-server.js",
+    "demo:mas": "node backend/src/mas-demo.js"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.43",
+    "@types/react-dom": "^18.2.17",
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.16",
+    "eslint": "^8.55.0",
+    "eslint-plugin-react": "^7.33.2",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-react-refresh": "^0.4.5",
+    "postcss": "^8.4.32",
+    "tailwindcss": "^3.3.6",
+    "vite": "^5.0.8"
+  },
+  "private": true
+}
